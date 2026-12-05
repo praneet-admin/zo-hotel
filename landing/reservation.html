@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Booking | Zo Hotel Goa</title>
-<meta name="description" content="Your Zo Hotel Goa booking: the room, the price line by line, and everything we take care of so the holiday is yours too.">
+<meta name="description" content="Your Zo Hotel Goa booking on Candolim Beach Road: the room, the price line by line, and everything nearby, from the beach to Panjim.">
 <meta name="theme-color" content="#0f2340">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
-<link rel="stylesheet" href="reservation.css?v=6">
+<link rel="stylesheet" href="reservation.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -20,8 +20,8 @@
     <a class="brand" href="#top" aria-label="Zo Hotel, back to top"><span class="brand__m" aria-hidden="true"></span><span class="brand__t">Zo <i>Hotel</i></span></a>
     <div class="nav__r">
       <a href="#booking">Your booking</a>
+      <a href="#nearby">Nearby</a>
       <a href="#room">Your room</a>
-      <a href="#day">Your day</a>
       <a href="#included">Included</a>
       <a href="#pets">Pets</a>
       <a href="#reviews">Reviews</a>
@@ -43,11 +43,11 @@
   <button class="hero__pause" type="button" id="heroPause" aria-pressed="false"><span class="hero__pi" aria-hidden="true"></span><span id="heroPauseT">Pause video</span></button>
 
   <div class="hero__copy wrap">
-    <h1 id="heroH">Rest is included.</h1>
-    <p class="hero__dek">Breakfast is made, the bags are carried and the kids are in good hands, so your days at Zo Hotel Goa are your own.</p>
+    <h1 id="heroH">Goa, right outside your door.</h1>
+    <p class="hero__dek">Candolim Beach is a two-minute walk. Fort Aguada, Calangute and Panjim are a short drive away.</p>
     <div class="hero__acts">
       <a class="cta cta--gold" href="#booking">View My Booking</a>
-      <a class="cta cta--ghost" href="#day">See a Day at Zo</a>
+      <a class="cta cta--ghost" href="#nearby">See What&rsquo;s Nearby</a>
     </div>
   </div>
 
@@ -66,8 +66,8 @@
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Your booking</p>
-      <h2 id="bookingH">Already arranged, line by line</h2>
-      <p class="lede">Meals, rides and daycare are booked and paid for here, so there is nothing left to arrange when you arrive.</p>
+      <h2 id="bookingH">Your booking, two minutes from the sand</h2>
+      <p class="lede">Everything you are paying for, line by line, at a hotel on Candolim Beach Road.</p>
     </div>
 
     <article class="res" id="resCard">
@@ -77,7 +77,7 @@
           <span class="res__ref">Booking <b data-ref>ZO-GOA-4821</b></span>
         </div>
         <h3 class="res__hotel">Zo Hotel Goa</h3>
-        <p class="res__addr">Candolim Beach Road, Candolim, North Goa 403515</p>
+        <p class="res__addr">Candolim Beach Road, Candolim, North Goa 403515 &middot; <a href="#nearby">Two-minute walk to the beach</a></p>
 
         <dl class="facts">
           <div><dt>Check-in</dt><dd id="factIn">Mon, Feb. 15, 2027</dd><span>from 11 a.m.</span></div>
@@ -88,6 +88,11 @@
 
         <h4 class="res__sub">Included at no extra charge</h4>
         <ul class="incl" id="inclList"></ul>
+        <div id="plansBox" hidden>
+          <h4 class="res__sub">Your plans nearby</h4>
+          <ul class="plans" id="plansList"></ul>
+          <p class="plans__note">The concierge arranges the car or shuttle seats and sends times a day before you arrive.</p>
+        </div>
       </div>
 
       <aside class="res__side" aria-labelledby="priceH">
@@ -112,6 +117,62 @@
         <button class="res__quiet" type="button" id="cancelOpen">Cancel Booking</button>
       </aside>
     </article>
+  </div>
+</section>
+
+<!-- ============================== NEARBY ============================== -->
+<section class="sec sec--cream" id="nearby" aria-labelledby="nearH">
+  <div class="wrap">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow">Around Zo Hotel Goa</p>
+        <h2 id="nearH">Beaches, forts and markets, minutes away</h2>
+      </div>
+      <p class="lede">Choose a place on the map to see how far it is and how to get there. Add the ones you like, and we arrange the ride.</p>
+    </div>
+    <div class="near__chips" role="group" aria-label="Show places" id="nearChips">
+      <button type="button" class="chip" aria-pressed="true" data-f="all">All</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="beach">Beaches</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="heritage">Heritage</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="food">Food and markets</button>
+    </div>
+    <div class="near">
+      <div class="near__map">
+        <svg viewBox="20 20 380 420" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="mapT" id="nearMap">
+          <title id="mapT">Map of North Goa showing Zo Hotel in Candolim and the places nearby</title>
+          <defs>
+            <linearGradient id="sea" x1="0" x2="1"><stop offset="0" stop-color="#cfe0ea"/><stop offset="1" stop-color="#e3edf2"/></linearGradient>
+            <pattern id="waves" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 q5.5 -4 11 0 t11 0" fill="none" stroke="#b7cfdc" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="400" height="460" fill="url(#sea)"/>
+          <rect width="400" height="460" fill="url(#waves)" opacity=".7"/>
+          <path class="map__land" d="M170 0 C162 40 150 70 156 110 C160 150 150 190 146 225 C142 260 132 290 112 318 C100 334 104 346 124 350 C160 356 200 352 240 358 C280 364 320 352 360 356 L400 356 L400 0 Z"/>
+          <path class="map__land" d="M180 382 C220 376 260 386 300 380 C340 374 370 384 400 380 L400 460 L170 460 C168 430 172 400 180 382 Z"/>
+          <path class="map__river" d="M110 366 C170 368 230 370 290 368 C330 366 370 368 400 368"/>
+          <text class="map__water" x="40" y="200">Arabian Sea</text>
+          <text class="map__water map__water--s" x="250" y="371">Mandovi River</text>
+          <g class="map__town"><circle cx="176" cy="70" r="3"/><text x="184" y="74">Baga</text></g>
+          <g class="map__town"><circle cx="170" cy="150" r="3"/><text x="178" y="154">Calangute</text></g>
+          <path class="map__route" id="mapRoute" d=""/>
+          <g id="mapPins"></g>
+          <g class="map__hotel" transform="translate(166 238)"><circle r="13"/><path d="M-5 4 v-6 a5 5 0 0 1 10 0 v6" /><text x="20" y="5">Zo Hotel Goa</text></g>
+        </svg>
+        <p class="near__legend"><span class="lg lg--walk"></span>On foot <span class="lg lg--car"></span>By car <span class="lg lg--bus"></span>Free shuttle</p>
+      </div>
+      <article class="near__card" id="nearCard" aria-live="polite">
+        <div class="near__img"><img id="nearImg" src="../zo-assets/near-candolim.jpg" alt=""><span class="near__how" id="nearHow">Two-minute walk</span></div>
+        <div class="near__b">
+          <h3 id="nearT">Candolim Beach</h3>
+          <p id="nearP"></p>
+          <p class="near__when" id="nearWhen"></p>
+          <div class="near__acts">
+            <button class="cta cta--gold cta--sm" type="button" id="nearAdd">Add to My Plans</button>
+            <span class="near__count" id="nearCount"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <ul class="near__list" id="nearList"></ul>
   </div>
 </section>
 
@@ -144,44 +205,13 @@
   </div>
 </section>
 
-<!-- ============================== YOUR DAY ============================== -->
-<section class="sec sec--cream day-sec" id="day" aria-labelledby="dayH">
-  <div class="wrap">
-    <div class="head head--split">
-      <div>
-        <p class="eyebrow">A day at Zo</p>
-        <h2 id="dayH">Who looks after what, hour by hour</h2>
-      </div>
-      <p class="lede">A typical day on your booking. At each hour, see what we take care of and how much of the day is yours.</p>
-    </div>
-    <div class="day">
-      <div class="day__rail" role="tablist" aria-label="Times of day" id="dayRail"></div>
-      <div class="day__stage" id="dayStage" role="tabpanel">
-        <div class="day__img"><img id="dayImg" src="../zo-assets/amen-breakfast.jpg" alt=""><span class="day__time" id="dayTime">8 a.m.</span></div>
-        <div class="day__b">
-          <h3 id="dayT">Breakfast by the sea</h3>
-          <div class="day__cols">
-            <div><p class="day__k">We take care of</p><p id="dayWe"></p></div>
-            <div><p class="day__k day__k--you">Your time</p><p id="dayYou"></p></div>
-          </div>
-          <div class="day__tally"><span>Hours to yourselves so far</span><b id="dayTally">One</b><i><em id="dayBar"></em></i></div>
-          <div class="day__nav">
-            <button class="cta cta--light cta--sm" type="button" id="dayPrev">Earlier</button>
-            <button class="cta cta--gold cta--sm" type="button" id="dayNext">Later</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== INCLUDED ============================== -->
 <section class="sec" id="included" aria-labelledby="inclH">
   <div class="wrap">
     <div class="head head--c">
       <p class="eyebrow">Included with your stay</p>
-      <h2 id="inclH">What we take off your hands</h2>
-      <p class="lede lede--c">All of this comes with your booking at no extra charge, so the work of the holiday isn&rsquo;t yours.</p>
+      <h2 id="inclH">What Zo gives every guest</h2>
+      <p class="lede lede--c">These come with your booking at no extra charge, including a free shuttle into Goa every day.</p>
     </div>
 
     <div class="amen">
@@ -189,7 +219,7 @@
         <img src="../zo-assets/amen-breakfast.jpg" alt="Breakfast laid out on a teak table by the beach: fruit, poi bread, omelettes, idli and fresh juice" loading="lazy">
         <div class="amen__b">
           <h3>Breakfast for every guest</h3>
-          <p>Every person on your booking, children included, eats breakfast by the sea. Goan and South Indian dishes, made fresh and brought to your table. Nobody cooks, nobody clears up.</p>
+          <p>Every person on your booking, children included, eats breakfast by the sea. Goan and South Indian dishes, made fresh and brought to your table.</p>
         </div>
       </article>
       <article class="amen__c">
@@ -202,8 +232,8 @@
       <article class="amen__c">
         <img src="../zo-assets/feat-transfer.jpg" alt="A Zo driver loads a family&rsquo;s bags into the car at the airport" loading="lazy">
         <div class="amen__b">
-          <h3>Pickup however you arrive</h3>
-          <p>Airport, railway station or bus stand. On stays of three nights or more, a driver meets you, carries the bags and has a car seat ready.</p>
+          <h3>Pickup, then a shuttle every day</h3>
+          <p>On stays of three nights or more, a driver meets you at the airport, station or bus stand. After that, a free shuttle runs to Calangute and Panjim every day.</p>
         </div>
       </article>
       <article class="amen__c">
@@ -217,7 +247,7 @@
         <img src="../zo-assets/amen-cinema.jpg" alt="An open-air cinema screen on the sand at dusk, with beanbags, loungers and string lights between the palms" loading="lazy">
         <div class="amen__b">
           <h3>Beach cinema under the palms</h3>
-          <p>Films on the sand three evenings a week, with beanbags, blankets and popcorn. Family films start at 7 p.m. and finish by 8:30, so the kids are asleep early and the evening is yours.</p>
+          <p>Films on the sand three evenings a week, with beanbags, blankets and popcorn. Family films start at 7 p.m. and finish by 8:30, a short walk from your room.</p>
         </div>
       </article>
     </div>
@@ -232,11 +262,11 @@
     <div class="pets__b">
       <p class="eyebrow">Pets welcome</p>
       <h2 id="petsH">Bring the whole family, paws included</h2>
-      <p class="lede">One dog or cat up to 20 kg can stay in any room, at no extra charge. We walk and feed them too, if you&rsquo;d like the morning off.</p>
+      <p class="lede">One dog or cat up to 20 kg can stay in any room, at no extra charge. Candolim Beach welcomes dogs early and late in the day.</p>
       <ul class="pets__list">
         <li><b>A bed and bowls in your room</b><span>Set out with treats before you arrive</span></li>
         <li><b>Beach hours for dogs</b><span>Before 9 a.m. and after 5 p.m., on the lead</span></li>
-        <li><b>Walks and pet sitting</b><span>So dinner and the spa are just for you</span></li>
+        <li><b>Pet sitting on request</b><span>For a day at the fort or the market</span></li>
         <li><b>A vet on call</b><span>The front desk can reach one any hour</span></li>
       </ul>
       <div class="pets__act">
@@ -252,7 +282,7 @@
   <div class="wrap">
     <div class="head head--c">
       <p class="eyebrow">Reviews</p>
-      <h2 id="revH">What parents say after their stay</h2>
+      <h2 id="revH">What families say after their stay</h2>
       <p class="lede lede--c">Sample data: these ratings and reviews are placeholders written for this demo.</p>
     </div>
 
@@ -263,7 +293,7 @@
         <p class="rate__of">out of 5, sample rating</p>
       </div>
       <ul class="rate__bars" aria-label="Ratings by category, out of 5">
-        <li><span>Time for ourselves</span><i style="--v:98%"></i><b>4.9</b></li>
+        <li><span>Location</span><i style="--v:98%"></i><b>4.9</b></li>
         <li><span>Cleanliness</span><i style="--v:96%"></i><b>4.8</b></li>
         <li><span>Service</span><i style="--v:98%"></i><b>4.9</b></li>
         <li><span>Good for families</span><i style="--v:98%"></i><b>4.9</b></li>
@@ -274,14 +304,14 @@
     <div class="revs">
       <article class="rev">
         <p class="rev__stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <h3>We finished our books</h3>
-        <p>&ldquo;Our daughter loved the daycare, so every morning we read on the terrace. First holiday in years we came home rested.&rdquo;</p>
+        <h3>Beach before breakfast</h3>
+        <p>&ldquo;We walked down to the sand every morning before breakfast. Two minutes from the door and our daughter was building castles.&rdquo;</p>
         <footer><span class="av" aria-hidden="true">MK</span><div><b>Meera K.</b><small>Sea View Room &middot; family of three &middot; three nights</small></div></footer>
       </article>
       <article class="rev">
         <p class="rev__stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <h3>We didn&rsquo;t plan a thing</h3>
-        <p>&ldquo;Breakfast, the pickup and the daycare were arranged before we landed. The driver even had car seats for both boys.&rdquo;</p>
+        <h3>We saw all of North Goa</h3>
+        <p>&ldquo;The shuttle took us to Panjim one day and Calangute the next. Fort Aguada was ten minutes by car, and the boys loved the lighthouse.&rdquo;</p>
         <footer><span class="av" aria-hidden="true">RS</span><div><b>Rahul S.</b><small>Sea View Room &middot; family of four &middot; four nights</small></div></footer>
       </article>
       <article class="rev">
@@ -310,7 +340,7 @@
       <ol class="steps">
         <li><b>Now</b><span>Add your flight, train or bus below.</span></li>
         <li><b>A day before</b><span>We send your driver&rsquo;s name and number.</span></li>
-        <li><b>On arrival</b><span>Your driver meets you and carries the bags.</span></li>
+        <li><b>On arrival</b><span>Your driver meets you. Candolim is about an hour from either Goa airport.</span></li>
         <li><b>At the hotel</b><span>Your room is ready from 11 a.m.</span></li>
       </ol>
     </div>
@@ -420,6 +450,6 @@
   <button type="button" id="toastClose" aria-label="Dismiss">&times;</button>
 </div>
 
-<script src="reservation.js?v=6"></script>
+<script src="reservation.js?v=7"></script>
 </body>
 </html>
