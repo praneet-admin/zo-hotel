@@ -53,6 +53,7 @@
   var B;
   try { B = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { B = null; }
   if (!B || !B.ref || !B.ledger) B = JSON.parse(JSON.stringify(DEFAULT));
+  delete B.pet;
   function save () { try { localStorage.setItem(KEY, JSON.stringify(B)); } catch (e) {} }
   function snapshot () { return JSON.parse(JSON.stringify(B)); }
 
@@ -114,7 +115,7 @@
     $('stripIn').innerHTML = dayDate(c.a, false) + '<small>from 11 a.m.</small>';
     $('stripOut').innerHTML = dayDate(c.o, false) + '<small>until 1 p.m.</small>';
     $('stripRoom').textContent = r.name;
-    var gt = guestsText(B.adults, B.children) + (B.pet ? ', one pet' : '');
+    var gt = guestsText(B.adults, B.children);
     $('stripGuests').textContent = gt;
     $('factIn').textContent = dayDate(c.a);
     $('factOut').textContent = dayDate(c.o);
@@ -126,7 +127,7 @@
     var incl = ['Breakfast for every guest'];
     if (c.n >= 3) incl.push('Pickup from the airport, station or bus stand');
     incl.push('Free daily shuttle to Calangute and Panjim');
-    incl = incl.concat(B.children ? ['Daycare for kids with trained staff'] : [], r.perks, ['Lagoon pool and beach cinema evenings'], B.pet ? ['A bed, bowls and treats for your pet'] : []);
+    incl = incl.concat(B.children ? ['Daycare for kids with trained staff'] : [], r.perks, ['Lagoon pool and beach cinema evenings']);
     $('inclList').innerHTML = incl.map(function (t) { return '<li>' + t + '</li>'; }).join('');
 
     var rows = '';
@@ -159,10 +160,6 @@
     $('plansBox').hidden = !pl.length || off;
     $('plansList').innerHTML = pl.map(function (k) { var x = PLACES[k]; return '<li><b>' + x.name + '</b><span>' + x.how + '</span></li>'; }).join('');
     if (typeof nearDraw === 'function') nearDraw();
-    var pb = $('petBtn');
-    pb.textContent = B.pet ? 'Remove My Pet' : 'Add My Pet';
-    pb.setAttribute('aria-pressed', String(!!B.pet)); pb.hidden = off;
-    $('petState').textContent = B.pet ? 'Your pet is on booking ' + B.ref + '. A bed, bowls and treats will be in your room.' : '';
     renderArrival();
   }
 
@@ -576,16 +573,10 @@
     toast(i >= 0 ? x.name + ' removed from your plans.' : x.name + ' added to your plans. We arrange the ' + (x.mode === 'bus' ? 'shuttle seats' : x.mode === 'car' ? 'car' : 'loungers') + '.', function () { B = before; save(); render(); });
   });
 
-  /* pets ------------------------------------------------------------------------- */
-  $('petBtn').addEventListener('click', function () {
-    var before = snapshot(); B.pet = !B.pet; save(); render();
-    toast(B.pet ? 'Your pet is added to booking ' + B.ref + ', at no extra charge.' : 'Your pet is removed from booking ' + B.ref + '.', function () { B = before; save(); render(); });
-  });
-
   /* motion: reveal on scroll, active nav link, rating count-up --------------------- */
   (function () {
     if (!('IntersectionObserver' in window)) return;
-    var els = document.querySelectorAll('.head, .res, .near, .amen__c, .pets__img, .pets__b, .rate, .rev, .arr > *, .tour');
+    var els = document.querySelectorAll('.head, .res, .near, .amen__c, .rate, .rev, .arr > *, .tour');
     els.forEach(function (e) { e.classList.add('rv'); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -609,7 +600,7 @@
         links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['booking', 'nearby', 'room', 'included', 'pets', 'reviews', 'arrival'].forEach(function (id) { nio.observe($(id)); });
+    ['booking', 'nearby', 'room', 'included', 'reviews', 'arrival'].forEach(function (id) { nio.observe($(id)); });
 
     var nav = document.querySelector('.nav'), stage = document.querySelector('.hero__stage');
     window.addEventListener('scroll', function () {
