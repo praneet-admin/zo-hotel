@@ -471,3 +471,11 @@ button{font:inherit}
 .plans__note{margin-top:.5rem;font-size:.82rem;color:var(--muted)}
 .pin__t{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--navy);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .pin.is-on .pin__t{font-size:13px}
+
+/* cancel sheet: keeping the booking is the clear, high-contrast choice on the left;
+   cancelling is quiet on the right (still ≥ 4.5:1 on cream so it stays readable) */
+.cta--navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cta--navy:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.cx__foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.cx__quiet{background:none;border:0;padding:.6rem .4rem;font-size:.9rem;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:#cdbfa5;text-underline-offset:3px}
+.cx__quiet:hover{color:var(--ink)}

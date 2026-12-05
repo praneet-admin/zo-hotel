@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
-<link rel="stylesheet" href="reservation.css?v=8">
+<link rel="stylesheet" href="reservation.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -404,18 +404,20 @@
         <p id="cxMsg">We&rsquo;ll show you what we can do about it.</p>
         <div class="sheet__acts">
           <button class="cta cta--gold" type="button" id="cxPrimary" hidden></button>
-          <button class="cta cta--light" type="button" data-close>Keep My Booking</button>
         </div>
       </div>
-      <button class="sheet__go" type="button" id="cxGo">Continue Cancellation</button>
+      <div class="cx__foot">
+        <button class="cta cta--navy" type="button" data-close>Keep My Booking</button>
+        <button class="cx__quiet" type="button" id="cxGo">Continue Cancellation</button>
+      </div>
     </div>
     <div id="cxConfirm" hidden>
       <p class="eyebrow">Cancel booking</p>
       <h2 id="cxConfH">Cancel your booking</h2>
       <p class="sheet__p" id="cxConfMsg"></p>
-      <div class="sheet__acts">
-        <button class="cta cta--danger" type="button" id="cxDo">Cancel My Booking</button>
-        <button class="cta cta--light" type="button" data-close>Keep My Booking</button>
+      <div class="cx__foot">
+        <button class="cta cta--navy" type="button" data-close id="cxKeep">Keep My Booking</button>
+        <button class="cx__quiet" type="button" id="cxDo">Cancel My Booking</button>
       </div>
     </div>
   </div>
@@ -427,6 +429,6 @@
   <button type="button" id="toastClose" aria-label="Dismiss">&times;</button>
 </div>
 
-<script src="reservation.js?v=8"></script>
+<script src="reservation.js?v=9"></script>
 </body>
 </html>

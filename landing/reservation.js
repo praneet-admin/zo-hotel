@@ -422,7 +422,7 @@
   $('cxGo').addEventListener('click', function () {
     var c = calc();
     $('cxConfMsg').textContent = 'Booking ' + B.ref + ' for ' + apRange(c.a, c.o) + ' will be canceled, and the ' + money(paidSum()) + ' you paid goes back to card ending 4242. Demo payment, so no real money moves.';
-    $('cxAsk').hidden = true; $('cxConfirm').hidden = false; $('cxDo').focus();
+    $('cxAsk').hidden = true; $('cxConfirm').hidden = false; $('cxKeep').focus();
   });
   $('cxDo').addEventListener('click', function () {
     var before = snapshot(); B.prev = before; B.ledger.push({ on: iso(new Date()), amt: -paidSum() }); B.status = 'canceled'; save(); render(); closeSheet('cancelSheet'); goTo('booking');
