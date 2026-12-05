@@ -42,8 +42,8 @@
   var ROOMS = {
     garden: { name: 'Deluxe Garden Room', rate: 7500,  cap: 2, no: 'Room 108', size: '38 m²', beds: 'King bed',
               img: '../zo-assets/room-goa-garden.jpg', perks: ['Private garden patio with a hammock', 'Outdoor rain shower'] },
-    resort: { name: 'Sea View Room',      rate: 13500, cap: 3, no: 'Room 214', size: '44 m²', beds: 'King bed and child sofa bed',
-              img: '../zo-assets/room-resort.jpg', perks: ['Child sofa bed, made up before you arrive', 'Private sunset terrace'] },
+    resort: { name: 'Sea View Room',      rate: 13500, cap: 3, no: 'Room 214', size: '44 m²', beds: 'King bed and a child’s bed',
+              img: '../zo-assets/room-resort.jpg', perks: ['Private sunset terrace'] },
     suite:  { name: 'Beach Pool Villa',   rate: 18500, cap: 4, no: 'Villa 3',  size: '96 m²', beds: 'King bed and sofa bed',
               img: '../zo-assets/room-goa-villa.jpg', perks: ['Your own private pool', 'A butler for your stay'] }
   };
@@ -61,6 +61,18 @@
     var m = d.getMonth(), wd = d.getDay(), dt = d.getDate();
     if ((m === 11 && dt >= 24) || (m === 0 && dt <= 2)) return true;
     return (m === 11 || m === 0) && (wd === 5 || wd === 6);
+  }
+  // Each room type has its own calendar: other guests hold some nights, so a
+  // different room is offered only when it is free for every night of the stay.
+  var HELD = {
+    garden: function (d) { return d.getDay() === 6 && d.getDate() % 2 === 0; },
+    resort: function () { return false; },
+    suite:  function (d) { var m = d.getMonth(), dt = d.getDate(); return d.getDay() === 5 || d.getDay() === 6 || (m === 1 && dt >= 16 && dt <= 17); }
+  };
+  function roomFull (k, d) { return nightFull(d) || HELD[k](d); }
+  function firstTaken (k, a, o) {
+    for (var x = new Date(a); x < o; x = addDays(x, 1)) if (roomFull(k, x)) return x;
+    return null;
   }
   // Moving into peak dates adds 20% to those nights; the reason is always named.
   var PEAK_RATE = 0.2;
@@ -99,20 +111,21 @@
   function render () {
     var c = calc(), r = c.r;
     document.querySelectorAll('[data-ref]').forEach(function (e) { e.textContent = B.ref; });
-    $('stripIn').textContent = dayDate(c.a, false);
-    $('stripOut').textContent = dayDate(c.o, false);
+    $('stripIn').innerHTML = dayDate(c.a, false) + '<small>from 11 a.m.</small>';
+    $('stripOut').innerHTML = dayDate(c.o, false) + '<small>until 1 p.m.</small>';
     $('stripRoom').textContent = r.name;
-    $('stripGuests').textContent = guestsText(B.adults, B.children);
+    var gt = guestsText(B.adults, B.children) + (B.pet ? ', one pet' : '');
+    $('stripGuests').textContent = gt;
     $('factIn').textContent = dayDate(c.a);
     $('factOut').textContent = dayDate(c.o);
     $('factRoom').textContent = r.name;
     $('factRoomNo').textContent = r.no + ' · ' + r.size;
-    $('factGuests').textContent = guestsText(B.adults, B.children);
+    $('factGuests').textContent = gt;
     $('factBeds').textContent = r.beds;
 
-    var incl = ['Breakfast for every guest, every morning'];
+    var incl = ['Breakfast for every guest'];
     if (c.n >= 3) incl.push('Pickup from the airport, station or bus stand');
-    incl = incl.concat(B.children ? ['Daycare for kids with trained staff'] : [], r.perks, ['Lagoon pool and beach cinema evenings']);
+    incl = incl.concat(B.children ? ['Daycare for kids with trained staff'] : [], r.perks, ['Lagoon pool and beach cinema evenings'], B.pet ? ['A bed, bowls and treats for your pet'] : []);
     $('inclList').innerHTML = incl.map(function (t) { return '<li>' + t + '</li>'; }).join('');
 
     var rows = '';
@@ -127,7 +140,6 @@
     var pill = $('resStatus');
     pill.className = 'pill' + (B.status === 'canceled' ? ' pill--off' : B.status === 'credit' ? ' pill--credit' : '');
     pill.textContent = B.status === 'canceled' ? 'Canceled' : B.status === 'credit' ? 'Kept as Zo credit' : 'Confirmed';
-    $('heroStatus').textContent = pill.textContent;
     var lines = B.ledger.map(function (l, i) {
       var on = apDate(day(l.on));
       if (l.amt >= 0) return (i === 0 ? 'Paid ' + money(l.amt) : money(l.amt) + ' more paid') + ' on ' + on;
@@ -140,8 +152,12 @@
 
     $('tourLede').textContent = B.room === 'resort'
       ? 'Every image shows the Sea View Room you booked. Choose a space, then tap the markers to see what is there.'
-      : 'Your booking is now for a ' + r.name + '. The tour shows the Sea View Room; open Find Other Rooms to compare.';
+      : 'Your booking is now for a ' + r.name + '. The tour shows the Sea View Room; open See Available Rooms to compare.';
 
+    var pb = $('petBtn');
+    pb.textContent = B.pet ? 'Remove My Pet' : 'Add My Pet';
+    pb.setAttribute('aria-pressed', String(!!B.pet)); pb.hidden = off;
+    $('petState').textContent = B.pet ? 'Your pet is on booking ' + B.ref + '. A bed, bowls and treats will be in your room.' : '';
     renderArrival();
   }
 
@@ -162,9 +178,9 @@
       spots: [{ x: 40, y: 40, h: 'West-facing view', p: 'The sun sets straight ahead over the Arabian Sea.' },
               { x: 52, y: 80, h: 'Table for three', p: 'Room service can bring dinner out here.', low: false },
               { x: 88, y: 66, h: 'Two loungers', p: 'Cushioned and shaded by the roof in the afternoon.', side: 'r' }] },
-    { t: 'Child’s corner', img: 'tour-kids.jpg', d: 'The sofa becomes a proper bed, made up before you arrive.',
+    { t: 'Child’s corner', img: 'tour-kids.jpg', d: 'A quiet corner by the window, with a proper bed for your child.',
       alt: 'A sofa made up as a child’s bed with a soft toy, a kids’ bathrobe, a lamp and picture books by the window',
-      spots: [{ x: 50, y: 78, h: 'Child sofa bed', p: 'Made up with fresh linen and a kids’ bathrobe.' },
+      spots: [{ x: 50, y: 78, h: 'Child’s bed', p: 'Fresh linen, a soft toy and a kids’ bathrobe.' },
               { x: 73, y: 60, h: 'Picture books', p: 'A small shelf of books for bedtime, in English and Konkani.', side: 'r' },
               { x: 10, y: 38, h: 'Reading lamp', p: 'Soft light for stories without waking anyone.', side: 'l' }] }
   ];
@@ -274,7 +290,7 @@
     var a = day(cdIn.value), o = day(cdOut.value), n = nights(a, o);
     if (cdIn.value === B.inDate && cdOut.value === B.outDate) { note.textContent = 'These are your current dates. Choose new ones to see the price.'; return; }
     if (n > 14) { note.textContent = 'Stays can be up to 14 nights. Choose an earlier check-out date.'; return; }
-    for (var x = new Date(a); x < o; x = addDays(x, 1)) if (nightFull(x)) { note.textContent = apDate(x) + ' is fully booked. Try nearby dates.'; return; }
+    for (var x = new Date(a); x < o; x = addDays(x, 1)) { var mine = x >= day(B.inDate) && x < day(B.outDate); if (!mine && roomFull(B.room, x)) { note.textContent = 'Your ' + ROOMS[B.room].name + ' is taken on ' + apDate(x) + '. Try nearby dates.'; return; } }
     var r = ROOMS[B.room], pk = peakIn(a, o), fee = Math.round(r.rate * pk.nights * PEAK_RATE), cur = calc().total;
     var nt = r.rate * n + fee, d = nt - cur, why = pk.names.join(' and ');
     var rows = '<tr><th scope="row">Current total</th><td>' + money(cur) + '</td></tr>' +
@@ -310,19 +326,23 @@
   }
   function drawRooms () {
     $('gAdults').textContent = gA; $('gChildren').textContent = gC;
-    var g = gA + gC, n = calc().n, curTotal = calc().total;
-    if (ROOMS[pick].cap < g) pick = Object.keys(ROOMS).filter(function (k) { return ROOMS[k].cap >= g; })[0] || pick;
+    var g = gA + gC, c0 = calc(), n = c0.n, curTotal = c0.total;
+    function free (k) { return k === B.room || !firstTaken(k, c0.a, c0.o); }
+    if (ROOMS[pick].cap < g || !free(pick)) pick = Object.keys(ROOMS).filter(function (k) { return ROOMS[k].cap >= g && free(k); })[0] || pick;
+    $('rsAvail').textContent = 'Other rooms depend on what is free for ' + apRange(c0.a, c0.o) + '. Rooms taken on any of your nights are marked.';
     $('roomOpts').innerHTML = Object.keys(ROOMS).map(function (k) {
-      var r = ROOMS[k], fits = r.cap >= g, t = r.rate * n + feeFor(k), d = t - curTotal;
-      return '<button type="button" class="ropt" role="radio" data-k="' + k + '" aria-checked="' + (k === pick) + '"' + (fits ? '' : ' aria-disabled="true"') + '>' +
+      var r = ROOMS[k], tk = k === B.room ? null : firstTaken(k, c0.a, c0.o), fits = r.cap >= g, ok = fits && !tk, t = r.rate * n + feeFor(k), d = t - curTotal;
+      return '<button type="button" class="ropt' + (tk ? ' is-taken' : '') + '" role="radio" data-k="' + k + '" aria-checked="' + (k === pick) + '"' + (ok ? '' : ' aria-disabled="true"') + '>' +
         '<img src="' + r.img + '" alt="" loading="lazy">' +
         '<div><b>' + r.name + (k === B.room ? '<span class="ropt__tag">Current room</span>' : '') + '</b><small>' + r.size + ' · sleeps ' + word(r.cap) + ' · ' + money(r.rate) + ' a night</small>' +
-        (fits ? '' : '<small>Sleeps ' + word(r.cap) + '; your booking would have ' + word(g) + ' guests.</small>') + '</div>' +
+        (tk ? '<small class="ropt__no">Not available: taken on ' + apDate(tk, false) + '</small>'
+          : !fits ? '<small>Too small: sleeps ' + word(r.cap) + ', and your booking has ' + word(g) + ' guests.</small>'
+          : k !== B.room ? '<small class="ropt__yes">Available for all ' + word(n) + ' nights</small>' : '') + '</div>' +
         '<strong>' + money(t) + '<span>' + (k === B.room ? 'your total' : d > 0 ? '+' + money(d) + ' for ' + word(n) + ' nights' : '−' + money(-d) + ' for ' + word(n) + ' nights') + '</span></strong></button>';
     }).join('');
-    var changed = pick !== B.room || gA !== B.adults || gC !== B.children, fitsPick = ROOMS[pick].cap >= g;
+    var changed = pick !== B.room || gA !== B.adults || gC !== B.children, fitsPick = ROOMS[pick].cap >= g && free(pick);
     $('rsConfirm').disabled = !changed || !fitsPick;
-    $('rsNote').textContent = !fitsPick ? 'No room sleeps ' + word(g) + ' guests. Call the front desk and we will arrange two rooms side by side.'
+    $('rsNote').textContent = !fitsPick ? 'No available room sleeps ' + word(g) + ' guests on these dates. Call the front desk and we will look at two rooms side by side or nearby dates.'
       : changed ? 'Your dates stay the same. The new total is ' + money(ROOMS[pick].rate * n + feeFor(pick)) + '. Nothing changes until you confirm.' : '';
   }
   function feeFor (k) { var pk = peakIn(day(B.inDate), day(B.outDate)); return B.fee ? Math.round(ROOMS[k].rate * pk.nights * PEAK_RATE) : 0; }
@@ -350,21 +370,21 @@
   // the message and the button (style guide §12a).
   function reasons () {
     var c = calc(), g = c.guests;
-    var smaller = Object.keys(ROOMS).filter(function (k) { return ROOMS[k].cap >= g - 1 && ROOMS[k].rate < c.r.rate; })
+    var smaller = Object.keys(ROOMS).filter(function (k) { return ROOMS[k].cap >= g - 1 && ROOMS[k].rate < c.r.rate && !firstTaken(k, c.a, c.o); })
       .sort(function (x, y) { return ROOMS[y].rate - ROOMS[x].rate; })[0];
     return [
       { k: 'price', l: 'We found a lower price elsewhere', h: 'Compare what’s included',
         m: 'Your ' + money(c.total) + ' covers ' + word(c.n) + ' nights in a ' + c.r.name + ', breakfast for every guest' + (c.n >= 3 ? ', pickup on arrival' : '') + (B.children ? ' and daycare for the kids' : '') + '. Compare what’s included in the other price before you decide.',
         b: 'Compare What’s Included', go: function () { closeSheet('cancelSheet'); goTo('booking'); flashCard(); } },
       { k: 'room', l: 'We’re not sure the room will suit us', h: 'See your room first',
-        m: 'See the bedroom, bathroom, terrace and child’s corner of the room you booked. If it isn’t right, you can move to another room for the same dates.',
+        m: 'See the bedroom, bathroom, terrace and child’s corner of the room you booked. If it isn’t right, see which other rooms are available for your dates.',
         b: 'See My Room', go: function () { closeSheet('cancelSheet'); goTo('room'); } },
       { k: 'dates', l: 'Our dates have moved', h: 'Change your dates instead',
         m: 'Change your dates up to 72 hours before check-in and pay the rate for the new nights. Moving into peak dates, such as Diwali or Christmas and New Year, adds 20% to those nights.',
         b: 'Change My Dates', go: function () { closeSheet('cancelSheet'); openDates(); } },
       g > 1 && smaller
         ? { k: 'fewer', l: 'Fewer of us are coming', h: 'Change your room instead',
-            m: 'Change your room to a ' + ROOMS[smaller].name + '. It fits ' + word(g - 1) + ' guests and costs ' + money((c.r.rate - ROOMS[smaller].rate) * c.n) + ' less for your ' + word(c.n) + ' nights.',
+            m: 'Change your room to a ' + ROOMS[smaller].name + ', available for your dates. It fits ' + word(g - 1) + ' guests and costs ' + money((c.r.rate - ROOMS[smaller].rate) * c.n) + ' less for your ' + word(c.n) + ' nights.',
             b: 'Change My Room', go: function () { closeSheet('cancelSheet'); openRooms({ adults: B.adults > 1 ? B.adults - 1 : B.adults, children: B.adults > 1 ? B.children : Math.max(0, B.children - 1), room: smaller }); } }
         : { k: 'fewer', l: 'Fewer of us are coming', h: 'Update your guests instead',
             m: 'Your room is already the best fit for a smaller group. Update your guests so we prepare the right number of keys and breakfast places.',
@@ -467,6 +487,53 @@
   function hideToast () { $('toast').hidden = true; tUndo = null; }
   $('toastUndo').addEventListener('click', function () { var f = tUndo; hideToast(); if (f) { f(); flashCard(); } });
   $('toastClose').addEventListener('click', hideToast);
+
+  /* pets ------------------------------------------------------------------------- */
+  $('petBtn').addEventListener('click', function () {
+    var before = snapshot(); B.pet = !B.pet; save(); render();
+    toast(B.pet ? 'Your pet is added to booking ' + B.ref + ', at no extra charge.' : 'Your pet is removed from booking ' + B.ref + '.', function () { B = before; save(); render(); });
+  });
+
+  /* motion: reveal on scroll, active nav link, rating count-up --------------------- */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var els = document.querySelectorAll('.head, .res, .amen__c, .pets__img, .pets__b, .rate, .rev, .arr > *, .tour');
+    els.forEach(function (e) { e.classList.add('rv'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+
+    var big = document.querySelector('.rate__big');
+    var rio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; rio.disconnect();
+      document.querySelector('.rate').classList.add('is-on');
+      if (reduce.matches) return;
+      var t0 = null;
+      (function f (t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1100); big.textContent = (4.8 * (1 - Math.pow(1 - k, 3))).toFixed(1); if (k < 1) requestAnimationFrame(f); }(performance.now()));
+    }, { threshold: .4 });
+    rio.observe(document.querySelector('.rate'));
+
+    var links = document.querySelectorAll('.nav__r a:not(.cta)');
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['booking', 'room', 'included', 'pets', 'reviews', 'arrival'].forEach(function (id) { nio.observe($(id)); });
+
+    var nav = document.querySelector('.nav'), stage = document.querySelector('.hero__stage');
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY; nav.classList.toggle('is-scrolled', y > 10);
+      if (!reduce.matches && y < 900) stage.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+    }, { passive: true });
+  }());
+  // Headline words rise in one after another.
+  (function () {
+    var h = $('heroH'); if (reduce.matches) return;
+    h.innerHTML = h.textContent.split(' ').map(function (w, i) { return '<span class="w" style="animation-delay:' + (0.12 + i * 0.09) + 's">' + w + '</span>'; }).join(' ');
+  }());
 
   $('resetDemo').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
 

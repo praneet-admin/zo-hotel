@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="reservation.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
+<link rel="stylesheet" href="reservation.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -22,6 +22,7 @@
       <a href="#booking">Your booking</a>
       <a href="#room">Your room</a>
       <a href="#included">Included</a>
+      <a href="#pets">Pets</a>
       <a href="#reviews">Reviews</a>
       <a href="#arrival">Arrival</a>
       <a class="cta cta--gold cta--sm" href="#booking">View Booking</a>
@@ -41,9 +42,8 @@
   <button class="hero__pause" type="button" id="heroPause" aria-pressed="false"><span class="hero__pi" aria-hidden="true"></span><span id="heroPauseT">Pause video</span></button>
 
   <div class="hero__copy wrap">
-    <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span id="heroStatus">Confirmed</span> &middot; Booking <span data-ref>ZO-GOA-4821</span></p>
-    <h1>See exactly what you booked.</h1>
-    <p class="hero__dek">Your room, every rupee and everything included at Zo Hotel Goa, shown in full before you arrive.</p>
+    <h1 id="heroH">No surprises when you arrive.</h1>
+    <p class="hero__dek">The room you&rsquo;ll walk into, the price you&rsquo;ll pay and everything that comes free at Zo Hotel Goa, all shown here first.</p>
     <div class="hero__acts">
       <a class="cta cta--gold" href="#booking">View My Booking</a>
       <a class="cta cta--ghost" href="#room">Step Inside My Room</a>
@@ -79,8 +79,8 @@
         <p class="res__addr">Candolim Beach Road, Candolim, North Goa 403515</p>
 
         <dl class="facts">
-          <div><dt>Check-in</dt><dd id="factIn">Mon, Feb. 15, 2027</dd><span>from 2 p.m.</span></div>
-          <div><dt>Check-out</dt><dd id="factOut">Thu, Feb. 18, 2027</dd><span>by 11 a.m.</span></div>
+          <div><dt>Check-in</dt><dd id="factIn">Mon, Feb. 15, 2027</dd><span>from 11 a.m.</span></div>
+          <div><dt>Check-out</dt><dd id="factOut">Thu, Feb. 18, 2027</dd><span>until 1 p.m.</span></div>
           <div><dt>Room</dt><dd id="factRoom">Sea View Room</dd><span id="factRoomNo">Room 214 &middot; 44 m&sup2;</span></div>
           <div><dt>Guests</dt><dd id="factGuests">Two adults, one child</dd><span id="factBeds">King bed and child sofa bed</span></div>
         </dl>
@@ -103,7 +103,7 @@
 
         <div class="res__acts" id="resActs">
           <button class="cta cta--gold" type="button" data-open="datesSheet">Change Dates</button>
-          <button class="cta cta--light" type="button" data-open="roomSheet">Find Other Rooms</button>
+          <button class="cta cta--light" type="button" data-open="roomSheet">See Available Rooms</button>
         </div>
         <div class="res__restore" id="resRestore" hidden>
           <button class="cta cta--gold" type="button" id="restoreBtn">Restore My Booking</button>
@@ -157,7 +157,7 @@
         <img src="../zo-assets/amen-breakfast.jpg" alt="Breakfast laid out on a teak table by the beach: fruit, poi bread, omelettes, idli and fresh juice" loading="lazy">
         <div class="amen__b">
           <h3>Breakfast for every guest</h3>
-          <p>Every person on your booking, children included, eats breakfast by the sea each morning. Goan and South Indian dishes, made fresh.</p>
+          <p>Every person on your booking, children included, eats breakfast by the sea. Goan and South Indian dishes, made fresh.</p>
         </div>
       </article>
       <article class="amen__c">
@@ -181,19 +181,42 @@
           <p>Children can paddle safely while you read a few steps away. Open until 11 p.m.</p>
         </div>
       </article>
+      <article class="amen__c amen__c--wide amen__c--flip">
+        <img src="../zo-assets/amen-cinema.jpg" alt="An open-air cinema screen on the sand at dusk, with beanbags, loungers and string lights between the palms" loading="lazy">
+        <div class="amen__b">
+          <h3>Beach cinema under the palms</h3>
+          <p>Films on the sand three evenings a week, with beanbags, blankets and popcorn. Family films start at 7 p.m., so children are in bed on time.</p>
+        </div>
+      </article>
     </div>
 
-    <ul class="amen__more" aria-label="Also included">
-      <li><b>Beach cinema</b><span>Films on the sand, three evenings a week</span></li>
-      <li><b>Prices shown upfront</b><span>The total above is the total you pay</span></li>
-      <li><b>A key for every guest</b><span>Adults each get their own room key</span></li>
-      <li><b>The front desk, any hour</b><span>+91 832 400 0200</span></li>
-    </ul>
+  </div>
+</section>
+
+<!-- ============================== PETS ============================== -->
+<section class="sec sec--cream pets-sec" id="pets" aria-labelledby="petsH">
+  <div class="wrap pets">
+    <div class="pets__img"><img src="../zo-assets/amen-pets.jpg" alt="A golden retriever resting on a round cream pet bed by the terrace doors, with brass bowls on a teak tray" loading="lazy"></div>
+    <div class="pets__b">
+      <p class="eyebrow">Pets welcome</p>
+      <h2 id="petsH">Bring the whole family, paws included</h2>
+      <p class="lede">One dog or cat up to 20 kg can stay in any room, at no extra charge.</p>
+      <ul class="pets__list">
+        <li><b>A bed and bowls in your room</b><span>Set out with treats before you arrive</span></li>
+        <li><b>Beach hours for dogs</b><span>Before 9 a.m. and after 5 p.m., on the lead</span></li>
+        <li><b>Pet sitting on request</b><span>So you can go to dinner or the spa</span></li>
+        <li><b>A vet on call</b><span>The front desk can reach one any hour</span></li>
+      </ul>
+      <div class="pets__act">
+        <button class="cta cta--gold" type="button" id="petBtn" aria-pressed="false">Add My Pet</button>
+        <p class="pets__state" id="petState" role="status"></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ============================== REVIEWS ============================== -->
-<section class="sec sec--cream" id="reviews" aria-labelledby="revH">
+<section class="sec" id="reviews" aria-labelledby="revH">
   <div class="wrap">
     <div class="head head--c">
       <p class="eyebrow">Reviews</p>
@@ -246,7 +269,7 @@
 </section>
 
 <!-- ============================== ARRIVAL ============================== -->
-<section class="sec" id="arrival" aria-labelledby="arrH">
+<section class="sec sec--cream" id="arrival" aria-labelledby="arrH">
   <div class="wrap arr">
     <div>
       <p class="eyebrow">Arrival</p>
@@ -256,7 +279,7 @@
         <li><b>Now</b><span>Add your flight, train or bus below.</span></li>
         <li><b>A day before</b><span>We send your driver&rsquo;s name and number.</span></li>
         <li><b>On arrival</b><span>Your driver meets you and carries the bags.</span></li>
-        <li><b>At the hotel</b><span>Your room is ready from 2 p.m.</span></li>
+        <li><b>At the hotel</b><span>Your room is ready from 11 a.m.</span></li>
       </ol>
     </div>
 
@@ -313,7 +336,8 @@
   <div class="sheet__box sheet__box--wide" role="dialog" aria-modal="true" aria-labelledby="roomSheetH">
     <button class="sheet__x" type="button" data-close aria-label="Close">&times;</button>
     <p class="eyebrow">Same dates, another room</p>
-    <h2 id="roomSheetH">Find other rooms</h2>
+    <h2 id="roomSheetH">Rooms available for your dates</h2>
+    <p class="sheet__p" id="rsAvail">Other rooms depend on what is free for your dates. Rooms taken on any of your nights are marked.</p>
     <div class="guests">
       <div class="guests__f"><span>Adults</span><div class="step"><button type="button" data-g="adults" data-d="-1" aria-label="One fewer adult">&minus;</button><output id="gAdults">2</output><button type="button" data-g="adults" data-d="1" aria-label="One more adult">+</button></div></div>
       <div class="guests__f"><span>Children</span><div class="step"><button type="button" data-g="children" data-d="-1" aria-label="One fewer child">&minus;</button><output id="gChildren">1</output><button type="button" data-g="children" data-d="1" aria-label="One more child">+</button></div></div>
@@ -364,6 +388,6 @@
   <button type="button" id="toastClose" aria-label="Dismiss">&times;</button>
 </div>
 
-<script src="reservation.js?v=4"></script>
+<script src="reservation.js?v=5"></script>
 </body>
 </html>
