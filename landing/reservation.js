@@ -43,16 +43,16 @@
     garden: { name: 'Deluxe Garden Room', rate: 7500,  cap: 2, no: 'Room 108', size: '38 m²', beds: 'King bed',
               img: '../zo-assets/room-goa-garden.jpg', perks: ['Private garden patio with a hammock', 'Outdoor rain shower'] },
     resort: { name: 'Sea View Room',      rate: 13500, cap: 3, no: 'Room 214', size: '44 m²', beds: 'King bed and child sofa bed',
-              img: '../zo-assets/tour-terrace.jpg', perks: ['Child sofa bed, made up before you arrive', 'Private sunset terrace'] },
+              img: '../zo-assets/room-resort.jpg', perks: ['Child sofa bed, made up before you arrive', 'Private sunset terrace'] },
     suite:  { name: 'Beach Pool Villa',   rate: 18500, cap: 4, no: 'Villa 3',  size: '96 m²', beds: 'King bed and sofa bed',
               img: '../zo-assets/room-goa-villa.jpg', perks: ['Your own private pool', 'A butler for your stay'] }
   };
   var DEFAULT = { ref: 'ZO-GOA-4821', room: 'resort', adults: 2, children: 1, inDate: '2027-02-15', outDate: '2027-02-18',
-                  fee: 0, feeWhy: '', status: 'confirmed', paidOn: '2026-12-02', arrival: null };
-  var KEY = 'zo-booking-v1';
+                  fee: 0, feeWhy: '', status: 'confirmed', ledger: [{ on: '2026-12-02', amt: 40500 }], arrival: null };
+  var KEY = 'zo-booking-v2';
   var B;
   try { B = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { B = null; }
-  if (!B || !B.ref) B = JSON.parse(JSON.stringify(DEFAULT));
+  if (!B || !B.ref || !B.ledger) B = JSON.parse(JSON.stringify(DEFAULT));
   function save () { try { localStorage.setItem(KEY, JSON.stringify(B)); } catch (e) {} }
   function snapshot () { return JSON.parse(JSON.stringify(B)); }
 
@@ -91,6 +91,10 @@
     return { r: r, a: a, o: o, n: n, rooms: r.rate * n, total: r.rate * n + (b.fee || 0), guests: b.adults + b.children };
   }
 
+  function paidSum () { return B.ledger.reduce(function (s, l) { return s + l.amt; }, 0); }
+  // Any change settles against what was already paid, so the card always adds up.
+  function settle () { var d = calc().total - paidSum(); if (d) B.ledger.push({ on: iso(new Date()), amt: d }); }
+
   /* 3. render ----------------------------------------------------------------- */
   function render () {
     var c = calc(), r = c.r;
@@ -116,10 +120,6 @@
       rows += '<tr><th scope="row">' + dayDate(x, false) + '<small>' + r.name + ', one night</small></th><td>' + money(r.rate) + '</td></tr>';
     }
     if (B.fee) rows += '<tr class="is-peak"><th scope="row">Peak-date charge<small>' + cap(B.feeWhy) + ', 20% on those nights</small></th><td>' + money(B.fee) + '</td></tr>';
-    var g = c.guests;
-    rows += '<tr class="is-free"><th scope="row">Breakfast<small>' + cap(word(g)) + (g === 1 ? ' guest' : ' guests') + ' × ' + word(c.n) + (c.n === 1 ? ' morning' : ' mornings') + '</small></th><td>Included</td></tr>';
-    if (c.n >= 3) rows += '<tr class="is-free"><th scope="row">Pickup on arrival<small>Airport, station or bus stand</small></th><td>Included</td></tr>';
-    if (B.children) rows += '<tr class="is-free"><th scope="row">Daycare for kids<small>Every day of your stay</small></th><td>Included</td></tr>';
     $('priceRows').innerHTML = rows;
     $('priceTotal').textContent = money(c.total);
 
@@ -128,10 +128,14 @@
     pill.className = 'pill' + (B.status === 'canceled' ? ' pill--off' : B.status === 'credit' ? ' pill--credit' : '');
     pill.textContent = B.status === 'canceled' ? 'Canceled' : B.status === 'credit' ? 'Kept as Zo credit' : 'Confirmed';
     $('heroStatus').textContent = pill.textContent;
-    $('pricePaid').textContent = B.status === 'credit'
-      ? money(c.total) + ' kept as Zo credit, valid until ' + apDate(addDays(new Date(), 365)) + ' at Zo Hotel Goa or Mumbai'
-      : B.status === 'canceled' ? 'No longer active. Nothing was charged in this demo.'
-      : 'Paid in full on ' + apDate(day(B.paidOn)) + ' · Demo card ending 4242';
+    var lines = B.ledger.map(function (l, i) {
+      var on = apDate(day(l.on));
+      if (l.amt >= 0) return (i === 0 ? 'Paid ' + money(l.amt) : money(l.amt) + ' more paid') + ' on ' + on;
+      return money(-l.amt) + ' back to card ending 4242 on ' + on;
+    });
+    if (B.status === 'credit') lines.push(money(paidSum()) + ' held as Zo credit until ' + apDate(addDays(new Date(), 365)) + ', at Zo Hotel Goa or Mumbai');
+    lines.push('Card ending 4242 \u00b7 Demo payment, no real money moves');
+    $('pricePaid').innerHTML = lines.map(function (l) { return '<span>' + l + '</span>'; }).join('');
     $('resActs').hidden = off; $('cancelOpen').hidden = off; $('resRestore').hidden = !off;
 
     $('tourLede').textContent = B.room === 'resort'
@@ -155,14 +159,14 @@
               { x: 22, y: 60, h: 'Double vanity', p: 'Two basins, so mornings run on time. Towels for every guest.', side: 'l' }] },
     { t: 'Sunset terrace', img: 'tour-terrace.jpg', d: 'Your private terrace faces west, so the sun sets in front of you.',
       alt: 'A private terrace at sunset: a teak table with drinks, two loungers, palms and the sea',
-      spots: [{ x: 55, y: 36, h: 'West-facing view', p: 'The sun sets straight ahead over the Arabian Sea.' },
+      spots: [{ x: 40, y: 40, h: 'West-facing view', p: 'The sun sets straight ahead over the Arabian Sea.' },
               { x: 52, y: 80, h: 'Table for three', p: 'Room service can bring dinner out here.', low: false },
               { x: 88, y: 66, h: 'Two loungers', p: 'Cushioned and shaded by the roof in the afternoon.', side: 'r' }] },
     { t: 'Child’s corner', img: 'tour-kids.jpg', d: 'The sofa becomes a proper bed, made up before you arrive.',
       alt: 'A sofa made up as a child’s bed with a soft toy, a kids’ bathrobe, a lamp and picture books by the window',
       spots: [{ x: 50, y: 78, h: 'Child sofa bed', p: 'Made up with fresh linen and a kids’ bathrobe.' },
               { x: 73, y: 60, h: 'Picture books', p: 'A small shelf of books for bedtime, in English and Konkani.', side: 'r' },
-              { x: 10, y: 50, h: 'Reading lamp', p: 'Soft light for stories without waking anyone.', side: 'l' }] }
+              { x: 10, y: 38, h: 'Reading lamp', p: 'Soft light for stories without waking anyone.', side: 'l' }] }
   ];
   var tourI = 0;
   function tourTabs () {
@@ -258,7 +262,7 @@
     cdIn.value = B.inDate; cdOut.value = B.outDate;
     var tmr = addDays(new Date(), 1); cdIn.min = iso(tmr); cdOut.min = iso(addDays(tmr, 1));
     if (new Date() > lock) { $('cdNote').textContent = 'Dates can be changed up to 72 hours before check-in. Call the front desk on +91 832 400 0200 and we will help.'; $('cdConfirm').disabled = true; }
-    previewDates();
+    if (new Date() <= lock) previewDates();
     openSheet('datesSheet');
   }
   function previewDates () {
@@ -290,7 +294,7 @@
     if (!pendingDates) return;
     var before = snapshot();
     B.inDate = pendingDates.a; B.outDate = pendingDates.o; B.fee = pendingDates.fee; B.feeWhy = pendingDates.why;
-    save(); render(); closeSheet('datesSheet'); goTo('booking'); flashCard();
+    settle(); save(); render(); closeSheet('datesSheet'); goTo('booking'); flashCard();
     var c = calc();
     toast('Dates changed to ' + apRange(c.a, c.o) + '. Your new total is ' + money(c.total) + (B.fee ? ', including the peak-date charge for ' + B.feeWhy : '') + '.',
       function () { B = before; save(); render(); });
@@ -336,7 +340,7 @@
   $('rsConfirm').addEventListener('click', function () {
     var before = snapshot();
     B.room = pick; B.adults = gA; B.children = gC; B.fee = feeFor(pick);
-    save(); render(); closeSheet('roomSheet'); goTo('booking'); flashCard();
+    settle(); save(); render(); closeSheet('roomSheet'); goTo('booking'); flashCard();
     toast('Your booking is now for a ' + ROOMS[B.room].name + ', ' + guestsText(B.adults, B.children).toLowerCase() + '. New total ' + money(calc().total) + '.',
       function () { B = before; save(); render(); });
   });
@@ -360,16 +364,16 @@
         b: 'Change My Dates', go: function () { closeSheet('cancelSheet'); openDates(); } },
       g > 1 && smaller
         ? { k: 'fewer', l: 'Fewer of us are coming', h: 'Change your room instead',
-            m: 'For ' + word(g - 1) + ' guests, a ' + ROOMS[smaller].name + ' fits and costs ' + money((c.r.rate - ROOMS[smaller].rate) * c.n) + ' less for your ' + word(c.n) + ' nights.',
+            m: 'Change your room to a ' + ROOMS[smaller].name + '. It fits ' + word(g - 1) + ' guests and costs ' + money((c.r.rate - ROOMS[smaller].rate) * c.n) + ' less for your ' + word(c.n) + ' nights.',
             b: 'Change My Room', go: function () { closeSheet('cancelSheet'); openRooms({ adults: B.adults > 1 ? B.adults - 1 : B.adults, children: B.adults > 1 ? B.children : Math.max(0, B.children - 1), room: smaller }); } }
         : { k: 'fewer', l: 'Fewer of us are coming', h: 'Update your guests instead',
             m: 'Your room is already the best fit for a smaller group. Update your guests so we prepare the right number of keys and breakfast places.',
             b: 'Update My Guests', go: function () { closeSheet('cancelSheet'); openRooms({}); } },
       { k: 'off', l: 'The trip is off for now', h: 'Keep your payment as credit',
-        m: 'Keep ' + money(c.total) + ' as Zo credit, valid for 12 months at Zo Hotel Goa or Mumbai, for any dates you like.',
+        m: 'Keep the ' + money(paidSum()) + ' you paid as Zo credit, valid for 12 months at Zo Hotel Goa or Mumbai, for any dates you like.',
         b: 'Keep My Credit', go: function () {
-          var before = snapshot(); B.status = 'credit'; save(); render(); closeSheet('cancelSheet'); goTo('booking'); flashCard();
-          toast(money(calc().total) + ' kept as Zo credit for 12 months.', function () { B = before; save(); render(); });
+          var before = snapshot(); B.prev = before; B.status = 'credit'; save(); render(); closeSheet('cancelSheet'); goTo('booking'); flashCard();
+          toast(money(paidSum()) + ' kept as Zo credit for 12 months.', function () { B = before; save(); render(); });
         } },
       { k: 'other', l: 'Something else', h: 'Talk to the front desk first',
         m: 'Talk to the front desk on +91 832 400 0200, any hour. Most things can be sorted before anything changes.',
@@ -392,15 +396,16 @@
   $('cxPrimary').addEventListener('click', function () { var r = reasons().filter(function (x) { return x.k === cxPick; })[0]; if (r) r.go(); });
   $('cxGo').addEventListener('click', function () {
     var c = calc();
-    $('cxConfMsg').textContent = 'Booking ' + B.ref + ' for ' + apRange(c.a, c.o) + ' will be canceled. This is a demo, so no money moves.';
+    $('cxConfMsg').textContent = 'Booking ' + B.ref + ' for ' + apRange(c.a, c.o) + ' will be canceled, and the ' + money(paidSum()) + ' you paid goes back to card ending 4242. Demo payment, so no real money moves.';
     $('cxAsk').hidden = true; $('cxConfirm').hidden = false; $('cxDo').focus();
   });
   $('cxDo').addEventListener('click', function () {
-    var before = snapshot(); B.status = 'canceled'; save(); render(); closeSheet('cancelSheet'); goTo('booking');
-    toast('Booking ' + B.ref + ' canceled. Nothing was charged.', function () { B = before; save(); render(); });
+    var before = snapshot(); B.prev = before; B.ledger.push({ on: iso(new Date()), amt: -paidSum() }); B.status = 'canceled'; save(); render(); closeSheet('cancelSheet'); goTo('booking');
+    toast('Booking ' + B.ref + ' canceled. ' + money(before.ledger.reduce(function (s, l) { return s + l.amt; }, 0)) + ' goes back to card ending 4242.', function () { B = before; save(); render(); });
   });
   $('restoreBtn').addEventListener('click', function () {
-    B.status = 'confirmed'; save(); render(); flashCard(); toast('Your booking is confirmed again.');
+    if (B.prev) { B = B.prev; B.prev = null; } else B.status = 'confirmed';
+    save(); render(); flashCard(); toast('Your booking is confirmed again, exactly as it was.');
   });
 
   /* 7. arrival details ----------------------------------------------------------- */
@@ -462,6 +467,8 @@
   function hideToast () { $('toast').hidden = true; tUndo = null; }
   $('toastUndo').addEventListener('click', function () { var f = tUndo; hideToast(); if (f) { f(); flashCard(); } });
   $('toastClose').addEventListener('click', hideToast);
+
+  $('resetDemo').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
 
   tourShow(0);
   render();

@@ -347,3 +347,8 @@ button{font:inherit}
   .amen__c.amen__c--wide{display:grid;grid-template-columns:1.35fr 1fr}
   .amen__c.amen__c--wide img{height:100%;min-height:0;max-height:380px}
 }
+.res__sub--pay{margin-top:1.4rem}
+.price__paid{display:grid;gap:.2rem;margin-top:.6rem}
+.price__paid span:last-child{color:#93a3b8;font-size:.8rem}
+.price__note{margin-top:.5rem}
+.foot__reset{margin-left:.6rem;background:none;border:0;color:#b8c6d6;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.78rem}

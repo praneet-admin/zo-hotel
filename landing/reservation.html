@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="reservation.css?v=3">
+<link rel="stylesheet" href="reservation.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -97,8 +97,9 @@
             <tr class="price__total"><th scope="row">Total</th><td id="priceTotal">&#8377;40,500</td></tr>
           </tfoot>
         </table>
-        <p class="price__paid" id="pricePaid">Paid in full on Dec. 2, 2026 &middot; Demo card ending 4242</p>
         <p class="price__note">Taxes and fees are not included in this demo.</p>
+        <h4 class="res__sub res__sub--light res__sub--pay">Payments</h4>
+        <p class="price__paid" id="pricePaid"></p>
 
         <div class="res__acts" id="resActs">
           <button class="cta cta--gold" type="button" data-open="datesSheet">Change Dates</button>
@@ -107,7 +108,7 @@
         <div class="res__restore" id="resRestore" hidden>
           <button class="cta cta--gold" type="button" id="restoreBtn">Restore My Booking</button>
         </div>
-        <button class="res__quiet" type="button" id="cancelOpen">Cancel booking</button>
+        <button class="res__quiet" type="button" id="cancelOpen">Cancel Booking</button>
       </aside>
     </article>
   </div>
@@ -283,7 +284,7 @@
     <div><h4>Zo Hotel Goa</h4><p>Candolim Beach Road, Candolim<br>North Goa 403515<br><a href="tel:+918324000200">+91 832 400 0200</a></p></div>
     <div><h4>Your booking</h4><p><a href="#booking">Price breakdown</a><br><a href="#room">Room tour</a><br><a href="#arrival">Arrival details</a></p></div>
   </div>
-  <div class="foot__legal"><div class="wrap">&copy; 2026 Zo Hotel. Sample data, demonstration site. No booking here is real and no payment is taken.</div></div>
+  <div class="foot__legal"><div class="wrap">&copy; 2026 Zo Hotel. Sample data, demonstration site. No booking here is real and no payment is taken. <button class="foot__reset" type="button" id="resetDemo">Reset Demo</button></div></div>
 </footer>
 
 <!-- ============================== SHEETS ============================== -->
@@ -343,7 +344,7 @@
           <button class="cta cta--light" type="button" data-close>Keep My Booking</button>
         </div>
       </div>
-      <button class="sheet__go" type="button" id="cxGo">Continue cancellation</button>
+      <button class="sheet__go" type="button" id="cxGo">Continue Cancellation</button>
     </div>
     <div id="cxConfirm" hidden>
       <p class="eyebrow">Cancel booking</p>
@@ -363,6 +364,6 @@
   <button type="button" id="toastClose" aria-label="Dismiss">&times;</button>
 </div>
 
-<script src="reservation.js?v=1"></script>
+<script src="reservation.js?v=4"></script>
 </body>
 </html>
