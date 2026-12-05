@@ -173,16 +173,16 @@
       spots: [{ x: 72, y: 80, h: 'Freestanding tub', p: 'Set by the window, with a view of the palms and the sea.', side: 'r' },
               { x: 47, y: 40, h: 'Rain shower', p: 'Walk-in, behind clear glass, with a hand shower for children.' },
               { x: 22, y: 60, h: 'Double vanity', p: 'Two basins, so mornings run on time. Towels for every guest.', side: 'l' }] },
-    { t: 'Sunset terrace', img: 'tour-terrace.jpg', d: 'Your private terrace faces west, so the sun sets in front of you.',
+    { t: 'Sunset terrace', img: 'tour-terrace.jpg', d: 'Once the kids are asleep, room service brings dinner out here as the sun sets.',
       alt: 'A private terrace at sunset: a teak table with drinks, two loungers, palms and the sea',
       spots: [{ x: 40, y: 40, h: 'West-facing view', p: 'The sun sets straight ahead over the Arabian Sea.' },
-              { x: 52, y: 80, h: 'Table for three', p: 'Room service can bring dinner out here.', low: false },
+              { x: 52, y: 80, h: 'Dinner for two', p: 'Room service until midnight, set out on the terrace.', low: false },
               { x: 88, y: 66, h: 'Two loungers', p: 'Cushioned and shaded by the roof in the afternoon.', side: 'r' }] },
-    { t: 'Child’s corner', img: 'tour-kids.jpg', d: 'A quiet corner by the window, with a proper bed for your child.',
+    { t: 'Child’s corner', img: 'tour-kids.jpg', d: 'Your child sleeps in a corner of their own, so the evening stays yours.',
       alt: 'A sofa made up as a child’s bed with a soft toy, a kids’ bathrobe, a lamp and picture books by the window',
       spots: [{ x: 50, y: 78, h: 'Child’s bed', p: 'Fresh linen, a soft toy and a kids’ bathrobe.' },
               { x: 73, y: 60, h: 'Picture books', p: 'A small shelf of books for bedtime, in English and Konkani.', side: 'r' },
-              { x: 10, y: 38, h: 'Reading lamp', p: 'Soft light for stories without waking anyone.', side: 'l' }] }
+              { x: 10, y: 38, h: 'Reading lamp', p: 'Soft light for one last story, then lights out.', side: 'l' }] }
   ];
   var tourI = 0;
   function tourTabs () {
@@ -376,6 +376,9 @@
       { k: 'price', l: 'We found a lower price elsewhere', h: 'Compare what’s included',
         m: 'Your ' + money(c.total) + ' covers ' + word(c.n) + ' nights in a ' + c.r.name + ', breakfast for every guest' + (c.n >= 3 ? ', pickup on arrival' : '') + (B.children ? ' and daycare for the kids' : '') + '. Compare what’s included in the other price before you decide.',
         b: 'Compare What’s Included', go: function () { closeSheet('cancelSheet'); goTo('booking'); flashCard(); } },
+      { k: 'rest', l: 'We’re not sure we’ll get any rest', h: 'See your free hours',
+        m: 'Breakfast, pickup' + (B.children ? ', daycare' : '') + ' and the beach cinema are already on your booking. See your free hours on a typical day at Zo before you decide.',
+        b: 'See My Free Hours', go: function () { closeSheet('cancelSheet'); goTo('day'); dayShow(0, true); } },
       { k: 'room', l: 'We’re not sure the room will suit us', h: 'See your room first',
         m: 'See the bedroom, bathroom, terrace and child’s corner of the room you booked. If it isn’t right, see which other rooms are available for your dates.',
         b: 'See My Room', go: function () { closeSheet('cancelSheet'); goTo('room'); } },
@@ -488,6 +491,62 @@
   $('toastUndo').addEventListener('click', function () { var f = tUndo; hideToast(); if (f) { f(); flashCard(); } });
   $('toastClose').addEventListener('click', hideToast);
 
+  /* your day ------------------------------------------------------------------ */
+  var DAY = [
+    { at: '8 a.m.', t: 'Breakfast by the sea', img: 'amen-breakfast.jpg', h: 1,
+      alt: 'Breakfast laid out on a teak table by the beach',
+      we: 'Breakfast for every guest, made fresh and brought to the table. No packing snacks, no clearing up.',
+      you: 'A second coffee and the sea, while the kids finish their pancakes.' },
+    { at: '10 a.m.', t: 'Daycare opens', img: 'feat-kids.jpg', h: 3,
+      alt: 'A staff member plays a picture-block game with young children',
+      we: 'Trained staff run games, crafts and a nap until 1 p.m. You get a message if anything comes up.',
+      you: 'Three hours for the spa, a swim or simply a nap of your own.' },
+    { at: '2 p.m.', t: 'The lagoon pool', img: 'dest-goa.jpg', h: 1,
+      alt: 'A child paddles in the shallow end while a parent reads on a lounger',
+      we: 'A lifeguard watches the shallow end, and towels and drinks come to your lounger.',
+      you: 'An hour with a book, a few steps from the water.' },
+    { at: '7 p.m.', t: 'Beach cinema', img: 'amen-cinema.jpg', h: 1,
+      alt: 'An open-air cinema screen on the sand at dusk',
+      we: 'A family film on the sand, with blankets and popcorn. It finishes by 8:30, ready for bed.',
+      you: 'Watch together, or sit at the back with a drink and watch the sunset.' },
+    { at: '9 p.m.', t: 'Dinner on your terrace', img: 'tour-terrace.jpg', h: 2,
+      alt: 'A private terrace at sunset with a teak table, drinks and the sea',
+      we: 'Room service sets dinner on your terrace while your child sleeps in their own corner.',
+      you: 'Dinner for two by the sea. The evening is yours.' }
+  ];
+  var dayI = 0, dayAuto = null;
+  function dayShow (i, stop) {
+    if (stop) { clearInterval(dayAuto); dayAuto = null; }
+    dayI = (i + DAY.length) % DAY.length;
+    var d = DAY[dayI], img = $('dayImg'), sum = 0, all = 0;
+    DAY.forEach(function (x, k) { all += x.h; if (k <= dayI) sum += x.h; });
+    $('dayRail').innerHTML = DAY.map(function (x, k) {
+      return '<button type="button" role="tab" class="day__stop' + (k < dayI ? ' is-past' : '') + '" aria-selected="' + (k === dayI) + '" tabindex="' + (k === dayI ? 0 : -1) + '" data-i="' + k + '"><b>' + x.at + '</b><span>' + x.t + '</span></button>';
+    }).join('');
+    img.classList.add('is-fading');
+    setTimeout(function () { img.src = '../zo-assets/' + d.img; img.alt = d.alt; img.onload = function () { img.classList.remove('is-fading'); }; if (img.complete) img.classList.remove('is-fading'); }, reduce.matches ? 0 : 200);
+    $('dayTime').textContent = d.at; $('dayT').textContent = d.t; $('dayWe').textContent = d.we; $('dayYou').textContent = d.you;
+    $('dayTally').textContent = cap(word(sum)) + (sum === 1 ? ' hour' : ' hours');
+    $('dayBar').style.width = (sum / all * 100) + '%';
+    $('dayStage').setAttribute('aria-label', d.at + ', ' + d.t);
+  }
+  $('dayRail').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) dayShow(+b.dataset.i, true); });
+  $('dayRail').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); dayShow(dayI + 1, true); $('dayRail').querySelector('[aria-selected="true"]').focus(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); dayShow(dayI - 1, true); $('dayRail').querySelector('[aria-selected="true"]').focus(); }
+  });
+  $('dayPrev').addEventListener('click', function () { dayShow(dayI - 1, true); });
+  $('dayNext').addEventListener('click', function () { dayShow(dayI + 1, true); });
+  dayShow(0);
+  // Walk through the day on its own once it scrolls into view, until the guest takes over.
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    var dio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; dio.disconnect();
+      dayAuto = setInterval(function () { if (dayI === DAY.length - 1) { clearInterval(dayAuto); dayAuto = null; return; } dayShow(dayI + 1); }, 4200);
+    }, { threshold: .5 });
+    dio.observe($('dayStage'));
+  }
+
   /* pets ------------------------------------------------------------------------- */
   $('petBtn').addEventListener('click', function () {
     var before = snapshot(); B.pet = !B.pet; save(); render();
@@ -497,7 +556,7 @@
   /* motion: reveal on scroll, active nav link, rating count-up --------------------- */
   (function () {
     if (!('IntersectionObserver' in window)) return;
-    var els = document.querySelectorAll('.head, .res, .amen__c, .pets__img, .pets__b, .rate, .rev, .arr > *, .tour');
+    var els = document.querySelectorAll('.head, .res, .day, .amen__c, .pets__img, .pets__b, .rate, .rev, .arr > *, .tour');
     els.forEach(function (e) { e.classList.add('rv'); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -521,7 +580,7 @@
         links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['booking', 'room', 'included', 'pets', 'reviews', 'arrival'].forEach(function (id) { nio.observe($(id)); });
+    ['booking', 'room', 'day', 'included', 'pets', 'reviews', 'arrival'].forEach(function (id) { nio.observe($(id)); });
 
     var nav = document.querySelector('.nav'), stage = document.querySelector('.hero__stage');
     window.addEventListener('scroll', function () {

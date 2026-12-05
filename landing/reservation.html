@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Booking | Zo Hotel Goa</title>
-<meta name="description" content="Your Zo Hotel Goa booking in full: the room you booked, inside and out, every rupee of the price, what is included and what guests say.">
+<meta name="description" content="Your Zo Hotel Goa booking: the room, the price line by line, and everything we take care of so the holiday is yours too.">
 <meta name="theme-color" content="#0f2340">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
-<link rel="stylesheet" href="reservation.css?v=5">
+<link rel="stylesheet" href="reservation.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -21,6 +21,7 @@
     <div class="nav__r">
       <a href="#booking">Your booking</a>
       <a href="#room">Your room</a>
+      <a href="#day">Your day</a>
       <a href="#included">Included</a>
       <a href="#pets">Pets</a>
       <a href="#reviews">Reviews</a>
@@ -42,11 +43,11 @@
   <button class="hero__pause" type="button" id="heroPause" aria-pressed="false"><span class="hero__pi" aria-hidden="true"></span><span id="heroPauseT">Pause video</span></button>
 
   <div class="hero__copy wrap">
-    <h1 id="heroH">No surprises when you arrive.</h1>
-    <p class="hero__dek">The room you&rsquo;ll walk into, the price you&rsquo;ll pay and everything that comes free at Zo Hotel Goa, all shown here first.</p>
+    <h1 id="heroH">Rest is included.</h1>
+    <p class="hero__dek">Breakfast is made, the bags are carried and the kids are in good hands, so your days at Zo Hotel Goa are your own.</p>
     <div class="hero__acts">
       <a class="cta cta--gold" href="#booking">View My Booking</a>
-      <a class="cta cta--ghost" href="#room">Step Inside My Room</a>
+      <a class="cta cta--ghost" href="#day">See a Day at Zo</a>
     </div>
   </div>
 
@@ -65,8 +66,8 @@
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Your booking</p>
-      <h2 id="bookingH">Everything you are paying for, line by line</h2>
-      <p class="lede">No figure appears at check-in that you can&rsquo;t see here first.</p>
+      <h2 id="bookingH">Already arranged, line by line</h2>
+      <p class="lede">Meals, rides and daycare are booked and paid for here, so there is nothing left to arrange when you arrive.</p>
     </div>
 
     <article class="res" id="resCard">
@@ -120,7 +121,7 @@
     <div class="head head--split">
       <div>
         <p class="eyebrow">Your room</p>
-        <h2 id="roomH">Step inside before you arrive</h2>
+        <h2 id="roomH">A room where everyone sleeps well</h2>
       </div>
       <p class="lede" id="tourLede">Every image shows the Sea View Room you booked. Choose a space, then tap the markers to see what is there.</p>
     </div>
@@ -143,13 +144,44 @@
   </div>
 </section>
 
+<!-- ============================== YOUR DAY ============================== -->
+<section class="sec sec--cream day-sec" id="day" aria-labelledby="dayH">
+  <div class="wrap">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow">A day at Zo</p>
+        <h2 id="dayH">Who looks after what, hour by hour</h2>
+      </div>
+      <p class="lede">A typical day on your booking. At each hour, see what we take care of and how much of the day is yours.</p>
+    </div>
+    <div class="day">
+      <div class="day__rail" role="tablist" aria-label="Times of day" id="dayRail"></div>
+      <div class="day__stage" id="dayStage" role="tabpanel">
+        <div class="day__img"><img id="dayImg" src="../zo-assets/amen-breakfast.jpg" alt=""><span class="day__time" id="dayTime">8 a.m.</span></div>
+        <div class="day__b">
+          <h3 id="dayT">Breakfast by the sea</h3>
+          <div class="day__cols">
+            <div><p class="day__k">We take care of</p><p id="dayWe"></p></div>
+            <div><p class="day__k day__k--you">Your time</p><p id="dayYou"></p></div>
+          </div>
+          <div class="day__tally"><span>Hours to yourselves so far</span><b id="dayTally">One</b><i><em id="dayBar"></em></i></div>
+          <div class="day__nav">
+            <button class="cta cta--light cta--sm" type="button" id="dayPrev">Earlier</button>
+            <button class="cta cta--gold cta--sm" type="button" id="dayNext">Later</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================== INCLUDED ============================== -->
 <section class="sec" id="included" aria-labelledby="inclH">
   <div class="wrap">
     <div class="head head--c">
       <p class="eyebrow">Included with your stay</p>
-      <h2 id="inclH">What Zo gives every guest</h2>
-      <p class="lede lede--c">These come with your booking. None of them appear on your bill.</p>
+      <h2 id="inclH">What we take off your hands</h2>
+      <p class="lede lede--c">All of this comes with your booking at no extra charge, so the work of the holiday isn&rsquo;t yours.</p>
     </div>
 
     <div class="amen">
@@ -157,35 +189,35 @@
         <img src="../zo-assets/amen-breakfast.jpg" alt="Breakfast laid out on a teak table by the beach: fruit, poi bread, omelettes, idli and fresh juice" loading="lazy">
         <div class="amen__b">
           <h3>Breakfast for every guest</h3>
-          <p>Every person on your booking, children included, eats breakfast by the sea. Goan and South Indian dishes, made fresh.</p>
+          <p>Every person on your booking, children included, eats breakfast by the sea. Goan and South Indian dishes, made fresh and brought to your table. Nobody cooks, nobody clears up.</p>
         </div>
       </article>
       <article class="amen__c">
         <img src="../zo-assets/feat-kids.jpg" alt="A staff member plays a picture-block game with young children at the hotel daycare" loading="lazy">
         <div class="amen__b">
           <h3>Daycare for kids</h3>
-          <p>Supervised play with trained staff, so you get an hour at the spa or a quiet dinner.</p>
+          <p>Trained staff run games, crafts and naps from 10 a.m. to 1 p.m. and 4 to 7 p.m. The mornings are yours.</p>
         </div>
       </article>
       <article class="amen__c">
         <img src="../zo-assets/feat-transfer.jpg" alt="A Zo driver loads a family&rsquo;s bags into the car at the airport" loading="lazy">
         <div class="amen__b">
           <h3>Pickup however you arrive</h3>
-          <p>Airport, railway station or bus stand. On stays of three nights or more, a driver meets you and carries the bags.</p>
+          <p>Airport, railway station or bus stand. On stays of three nights or more, a driver meets you, carries the bags and has a car seat ready.</p>
         </div>
       </article>
       <article class="amen__c">
         <img src="../zo-assets/dest-goa.jpg" alt="A child paddles in the shallow end of the lagoon pool while a parent reads on a lounger" loading="lazy">
         <div class="amen__b">
           <h3>A lagoon pool with a shallow end</h3>
-          <p>Children can paddle safely while you read a few steps away. Open until 11 p.m.</p>
+          <p>A lifeguard watches the shallow end, so you can read a few steps away. Open until 11 p.m.</p>
         </div>
       </article>
       <article class="amen__c amen__c--wide amen__c--flip">
         <img src="../zo-assets/amen-cinema.jpg" alt="An open-air cinema screen on the sand at dusk, with beanbags, loungers and string lights between the palms" loading="lazy">
         <div class="amen__b">
           <h3>Beach cinema under the palms</h3>
-          <p>Films on the sand three evenings a week, with beanbags, blankets and popcorn. Family films start at 7 p.m., so children are in bed on time.</p>
+          <p>Films on the sand three evenings a week, with beanbags, blankets and popcorn. Family films start at 7 p.m. and finish by 8:30, so the kids are asleep early and the evening is yours.</p>
         </div>
       </article>
     </div>
@@ -200,11 +232,11 @@
     <div class="pets__b">
       <p class="eyebrow">Pets welcome</p>
       <h2 id="petsH">Bring the whole family, paws included</h2>
-      <p class="lede">One dog or cat up to 20 kg can stay in any room, at no extra charge.</p>
+      <p class="lede">One dog or cat up to 20 kg can stay in any room, at no extra charge. We walk and feed them too, if you&rsquo;d like the morning off.</p>
       <ul class="pets__list">
         <li><b>A bed and bowls in your room</b><span>Set out with treats before you arrive</span></li>
         <li><b>Beach hours for dogs</b><span>Before 9 a.m. and after 5 p.m., on the lead</span></li>
-        <li><b>Pet sitting on request</b><span>So you can go to dinner or the spa</span></li>
+        <li><b>Walks and pet sitting</b><span>So dinner and the spa are just for you</span></li>
         <li><b>A vet on call</b><span>The front desk can reach one any hour</span></li>
       </ul>
       <div class="pets__act">
@@ -220,7 +252,7 @@
   <div class="wrap">
     <div class="head head--c">
       <p class="eyebrow">Reviews</p>
-      <h2 id="revH">What families say after their stay</h2>
+      <h2 id="revH">What parents say after their stay</h2>
       <p class="lede lede--c">Sample data: these ratings and reviews are placeholders written for this demo.</p>
     </div>
 
@@ -231,7 +263,7 @@
         <p class="rate__of">out of 5, sample rating</p>
       </div>
       <ul class="rate__bars" aria-label="Ratings by category, out of 5">
-        <li><span>Room matched the photos</span><i style="--v:98%"></i><b>4.9</b></li>
+        <li><span>Time for ourselves</span><i style="--v:98%"></i><b>4.9</b></li>
         <li><span>Cleanliness</span><i style="--v:96%"></i><b>4.8</b></li>
         <li><span>Service</span><i style="--v:98%"></i><b>4.9</b></li>
         <li><span>Good for families</span><i style="--v:98%"></i><b>4.9</b></li>
@@ -242,14 +274,14 @@
     <div class="revs">
       <article class="rev">
         <p class="rev__stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <h3>Exactly the room in the photos</h3>
-        <p>&ldquo;The terrace, the bath by the window, the little bed made up for our daughter. Nothing was different from what we saw before we came.&rdquo;</p>
+        <h3>We finished our books</h3>
+        <p>&ldquo;Our daughter loved the daycare, so every morning we read on the terrace. First holiday in years we came home rested.&rdquo;</p>
         <footer><span class="av" aria-hidden="true">MK</span><div><b>Meera K.</b><small>Sea View Room &middot; family of three &middot; three nights</small></div></footer>
       </article>
       <article class="rev">
         <p class="rev__stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <h3>The bill matched the booking</h3>
-        <p>&ldquo;Breakfast, the pickup and the daycare were all included, just as the booking page said. Checking out took two minutes.&rdquo;</p>
+        <h3>We didn&rsquo;t plan a thing</h3>
+        <p>&ldquo;Breakfast, the pickup and the daycare were arranged before we landed. The driver even had car seats for both boys.&rdquo;</p>
         <footer><span class="av" aria-hidden="true">RS</span><div><b>Rahul S.</b><small>Sea View Room &middot; family of four &middot; four nights</small></div></footer>
       </article>
       <article class="rev">
@@ -388,6 +420,6 @@
   <button type="button" id="toastClose" aria-label="Dismiss">&times;</button>
 </div>
 
-<script src="reservation.js?v=5"></script>
+<script src="reservation.js?v=6"></script>
 </body>
 </html>
